@@ -61,3 +61,8 @@ Tables
  -public:
  -methode
  -__construct
+
+ #### 📌 HotFix
+
+ J'ai corriger mes entites en mettant les relations des objets et tableau d'objet
+ -J'ai egalemnt ajouter mes tables manquante 

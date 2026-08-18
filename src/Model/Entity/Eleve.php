@@ -9,17 +9,17 @@ class Eleve{
     private string $telephone;
     private DateTime $date_naissance;
     private string $matricule;
-    private int $responsable_id;
+    private Tuteur $tuteur;
+    private array $inscriptions;
+
 
 
     public function __construct(
     ?int $id = null,
     string $nom = '',
     string $prenom = '',
-    string $date_naissance = '',
     string $matricule = '',
     string $telephone = '',
-    ?int $responsable_id = null
 
    
     ) {
@@ -27,9 +27,11 @@ class Eleve{
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->matricule = $matricule;
-        $this->date_naissance = $date_naissance;
+        $this->date_naissance = new DateTime;
         $this->telephone = $telephone;
-        $this->responsable_id = $responsable_id;
+        $this->tuteur = [];
+        $this->inscriptions = [];
+
         
     }
 
@@ -55,5 +57,24 @@ class Eleve{
     public function getDateNaiss(){
         return $this->date_naissance;
     }
+
+     public function getTuteur():array
+    {
+    return $this->tuteur;
+    }
+
+    public function addTuteur( Tuteur $tuteur):void
+    {
+            $this->tuteurs[] = $tuteur;
+   }
+    public function getInscription():array
+    {
+    return $this->inscription;
+    }
+
+    public function addInscription( Inscription $inscription):void
+    {
+            $this->inscriptions[] = $inscription;
+   }
 
 }

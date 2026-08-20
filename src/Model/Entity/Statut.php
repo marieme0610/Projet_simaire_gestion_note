@@ -1,20 +1,11 @@
 <?php
 
-// CREATE TABLE inscriptions (
-//     id SERIAL PRIMARY KEY,
-//     date_inscription DATE NOT NULL DEFAULT CURRENT_DATE,
-//     eleve_id INT NOT NULL REFERENCES eleves(id),
-//     classe_id INT NOT NULL REFERENCES classes(id),
-//     anne_scolaire_id INT NOT NULL REFERENCES anneScolaires(id)
-//     statut_id INT NOT NULL REFERENCES statuts(id),
-//     etablissement INT NOT NULL REFERENCES etablissements(id)
-
-// );
-
-// CREATE TABLE statuts(
-//     id SERIAL PRIMARY KEY,
-//     nom VARCHAR(50) CHECK(nom IN('Inscrit','En attente','Non affecté'))
-// )
+// NOTE: si tu appliques le renommage "statuts" -> "statuts_inscriptions"
+// et l'élargissement du CHECK ('Préinscription','En étude',...) qu'on a
+// vu ensemble, aucune modification n'est nécessaire ici : l'entité reste
+// générique (id + nom) et fonctionne quelles que soient la table et les
+// valeurs autorisées. Seule StatutRepository::getAllStatut() devra
+// requêter le nouveau nom de table.
 
 
 class Statut{
@@ -44,5 +35,13 @@ class Statut{
 
     public function addInscription(Inscription $inscription): void{
         $this->inscriptions[] = $inscription;
+    }
+
+    public static function toEntity(stdClass $obj): self
+    {
+        return new self(
+            id: $obj->statut_id ?? $obj->id ?? null,
+            nom: $obj->nom_statut 
+        );
     }
 }

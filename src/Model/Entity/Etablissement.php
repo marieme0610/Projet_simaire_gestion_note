@@ -32,4 +32,16 @@ class Etablissement{
     public function addInscription(Inscription $inscription): void{
         $this->inscriptions[] = $inscription;
     }
+
+    public static function toEntity(\stdClass $obj): self
+    {
+        return new self(
+            id: $obj->etablissement_id ?? $obj->id ?? null,
+            // FIX: fallback ajouté sur "nom" (colonne réelle de la table)
+            // au cas où l'objet ne vient pas de la requête de listing
+            // (qui alias en "ecole") mais d'une lecture directe de la
+            // table etablissements.
+            nom: $obj->ecole ?? $obj->nom ?? ''
+        );
+    }
 }

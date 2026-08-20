@@ -9,18 +9,18 @@ class Database
 
     private function __construct()
     {
-        $dsn = "pgsql:host=localhost;port=5432;dbname=erppostgres";
+        $dsn = "pgsql:host=localhost;port=5432;dbname=notesimmilaire";
 
         try {
             self::$pdo = new PDO($dsn, "postgres", "1234", [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC 
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ 
             ]);
         } catch (PDOException $e) {
             $sqlitePath = dirname(__DIR__, 2) . "/schemaSql/erp.db";
             self::$pdo = new PDO("sqlite:" . $sqlitePath, null, null, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ
             ]);
             self::$pdo->exec("PRAGMA foreign_keys = ON;");
         }
@@ -41,7 +41,7 @@ class Database
         return self::$pdo;
     }
 
-    public static function query(string $sql, bool $single = true): array|false
+    public static function query(string $sql, bool $single = true): array|false|stdClass
     {
         $stmt = self::getConnexion()->query($sql);
         return $single ? $stmt->fetch() : $stmt->fetchAll();
@@ -55,7 +55,7 @@ class Database
     }
 
 
-    public static function executeQuery(string $sql, array $datas, bool $single = true): array|false
+    public static function executeQuery(string $sql, array $datas, bool $single = true): array|false|stdClass
     {
         $stmt = self::prepare($sql, $datas);
         return $single ? $stmt->fetch() : $stmt->fetchAll();

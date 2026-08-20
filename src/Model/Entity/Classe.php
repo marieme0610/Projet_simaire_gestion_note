@@ -1,25 +1,13 @@
 <?php
 
 
-// CREATE TABLE inscriptions (
-//     id SERIAL PRIMARY KEY,
-//     date_inscription DATE NOT NULL DEFAULT CURRENT_DATE,
-//     eleve_id INT NOT NULL REFERENCES eleves(id),
-//     classe_id INT NOT NULL REFERENCES classes(id),
-//     anne_scolaire_id INT NOT NULL REFERENCES anneScolaires(id)
-//     statut_id INT NOT NULL REFERENCES statuts(id),
-//     etablissement INT NOT NULL REFERENCES etablissements(id)
-
-// );
-// CREATE TABLE matiereClasses (
-//     id SERIAL PRIMARY KEY,
-//     classe_id INT NOT NULL REFERENCES classes(id),
-//     matiere_id INT NOT NULL REFERENCES matieres(id)
-// );
 // CREATE TABLE classes (
 //     id SERIAL PRIMARY KEY,
+//     nom_classe VARCHAR(50) NOT NULL,
 //     nom_niveau VARCHAR(50) NOT NULL
 // );
+// Rien à corriger ici : cette entité correspond déjà exactement à la
+// table (aucune colonne manquante ou mal nommée).
 class Classe{
     private string $nom_niveau;
     private string $nom_classe;
@@ -28,11 +16,12 @@ class Classe{
     private array $inscriptions;
     public function __construct(
         string $nom_niveau,
+        string $nom_classe = '',
         ?int $id = null
     )
     {
         $this->nom_niveau = $nom_niveau;
-        $this->nom_classe = $nom_niveau;
+        $this->nom_classe = $nom_classe !== '' ? $nom_classe : $nom_niveau;
         $this->id = $id; 
         $this->matiereClasses = []; 
         $this->inscriptions = [];                  
@@ -72,5 +61,13 @@ class Classe{
     public function addInscription(Inscription $inscription): void
     {
         $this->inscriptions[] = $inscription;
+    }
+
+    public static function toEntity(stdClass $obj):self{
+        return new self(
+            nom_niveau: $obj->nom_niveau ?? '',
+            nom_classe: $obj->nom_classe,
+            id: $obj->classe_id ?? $obj->id ?? null
+        );
     }
 }
